@@ -1,0 +1,190 @@
+import type { ExperimentConfig } from './types';
+
+export const PRESET_EXPERIMENTS: ExperimentConfig[] = [
+  {
+    id: 'wave-interference',
+    title: 'Damped Wave Interference',
+    field: 'Physics',
+    mode: 'surface',
+    equation: 'a * sin(k * sqrt(x^2 + y^2)) * exp(-d * sqrt(x^2 + y^2))',
+    parametricX: '(R + r * cos(v)) * cos(u)',
+    parametricY: '(R + r * cos(v)) * sin(u)',
+    parametricZ: 'r * sin(v)',
+    vectorX: '-y',
+    vectorY: 'x',
+    vectorZ: 'a * sin(z)',
+    xRange: [-6, 6],
+    yRange: [-6, 6],
+    uRange: [0, 6.2832],
+    vRange: [0, 6.2832],
+    resolution: 56,
+    colormap: 'viridis',
+    wireframe: false,
+    showSingularities: true,
+    parameters: [
+      { name: 'a', value: 1.8, min: 0.2, max: 4, step: 0.1, uncertainty: 0.05, unit: 'm' },
+      { name: 'k', value: 2.2, min: 0.5, max: 5, step: 0.1, uncertainty: 0.08, unit: 'rad/m' },
+      { name: 'd', value: 0.25, min: 0, max: 1, step: 0.02, uncertainty: 0.02, unit: '1/m' },
+    ],
+    notes: 'Models radially symmetric damped harmonic wave propagation from a point source. Adjust damping (d) and wavenumber (k) to inspect energy attenuation.',
+    datasetPoints: [],
+  },
+  {
+    id: 'dipole-potential',
+    title: 'Electric Dipole Potential',
+    field: 'Electromagnetism',
+    mode: 'surface',
+    equation: 'q / sqrt((x - d)^2 + y^2 + e^2) - q / sqrt((x + d)^2 + y^2 + e^2)',
+    parametricX: '(R + r * cos(v)) * cos(u)',
+    parametricY: '(R + r * cos(v)) * sin(u)',
+    parametricZ: 'r * sin(v)',
+    vectorX: '-x / (x^2 + y^2 + z^2 + 0.5)^1.5',
+    vectorY: '-y / (x^2 + y^2 + z^2 + 0.5)^1.5',
+    vectorZ: '-z / (x^2 + y^2 + z^2 + 0.5)^1.5',
+    xRange: [-5, 5],
+    yRange: [-5, 5],
+    uRange: [0, 6.2832],
+    vRange: [0, 6.2832],
+    resolution: 56,
+    colormap: 'plasma',
+    wireframe: false,
+    showSingularities: true,
+    parameters: [
+      { name: 'q', value: 2.5, min: 0.5, max: 5, step: 0.1, uncertainty: 0.1, unit: 'nC' },
+      { name: 'd', value: 1.5, min: 0.3, max: 3.5, step: 0.1, uncertainty: 0.05, unit: 'm' },
+      { name: 'e', value: 0.65, min: 0.0, max: 1.5, step: 0.05, uncertainty: 0.02, unit: 'm' },
+    ],
+    notes: 'Regularized electrostatic potential of two opposite charges separated by 2d. Try lowering softening parameter e toward 0 to trigger the singularity diagnostic solver.',
+    datasetPoints: [],
+  },
+  {
+    id: 'quantum-packet',
+    title: '2D Quantum Wavepacket',
+    field: 'Quantum Mechanics',
+    mode: 'surface',
+    equation: 'a * exp(-((x - x0)^2 + y^2) / (2 * s^2)) * cos(k * x)',
+    parametricX: '(R + r * cos(v)) * cos(u)',
+    parametricY: '(R + r * cos(v)) * sin(u)',
+    parametricZ: 'r * sin(v)',
+    vectorX: '-y',
+    vectorY: 'x',
+    vectorZ: '0.2 * z',
+    xRange: [-6, 6],
+    yRange: [-6, 6],
+    uRange: [0, 6.2832],
+    vRange: [0, 6.2832],
+    resolution: 60,
+    colormap: 'ocean',
+    wireframe: false,
+    showSingularities: true,
+    parameters: [
+      { name: 'a', value: 2.2, min: 0.5, max: 4, step: 0.1, uncertainty: 0.04, unit: '' },
+      { name: 'x0', value: 0.0, min: -3, max: 3, step: 0.1, uncertainty: 0.05, unit: 'nm' },
+      { name: 's', value: 1.8, min: 0.5, max: 3.5, step: 0.1, uncertainty: 0.06, unit: 'nm' },
+      { name: 'k', value: 2.6, min: 0.5, max: 6, step: 0.1, uncertainty: 0.1, unit: '1/nm' },
+    ],
+    notes: 'Real part of a localized Gaussian wavepacket ψ(x, y). Demonstrates uncertainty principle trade-off between spatial width (s) and wavevector (k).',
+    datasetPoints: [],
+  },
+  {
+    id: 'orbital-2p',
+    title: '2p Orbital Density Approx',
+    field: 'Chemistry',
+    mode: 'surface',
+    equation: 'a * x * exp(-r0 * sqrt(x^2 + y^2))',
+    parametricX: '(R + r * cos(v)) * cos(u)',
+    parametricY: '(R + r * cos(v)) * sin(u)',
+    parametricZ: 'r * sin(v)',
+    vectorX: '-y',
+    vectorY: 'x',
+    vectorZ: '0',
+    xRange: [-5, 5],
+    yRange: [-5, 5],
+    uRange: [0, 6.2832],
+    vRange: [0, 6.2832],
+    resolution: 56,
+    colormap: 'inferno',
+    wireframe: false,
+    showSingularities: true,
+    parameters: [
+      { name: 'a', value: 3.0, min: 0.5, max: 6, step: 0.1, uncertainty: 0.1, unit: '' },
+      { name: 'r0', value: 0.85, min: 0.2, max: 2, step: 0.05, uncertainty: 0.03, unit: '1/a0' },
+    ],
+    notes: 'Planar slice approximation of a hydrogen-like 2p_x orbital wavefunction showing positive and negative phase lobes separated by a nodal plane at x = 0.',
+    datasetPoints: [],
+  },
+  {
+    id: 'torus-parametric',
+    title: 'Toroidal Topology',
+    field: 'Mathematics',
+    mode: 'parametric',
+    equation: 'sin(sqrt(x^2 + y^2))',
+    parametricX: '(R + r * cos(v)) * cos(u)',
+    parametricY: '(R + r * cos(v)) * sin(u)',
+    parametricZ: 'r * sin(v)',
+    vectorX: '-y',
+    vectorY: 'x',
+    vectorZ: 'a * sin(x)',
+    xRange: [-5, 5],
+    yRange: [-5, 5],
+    uRange: [0, 6.2832],
+    vRange: [0, 6.2832],
+    resolution: 48,
+    colormap: 'viridis',
+    wireframe: true,
+    showSingularities: true,
+    parameters: [
+      { name: 'R', value: 3.0, min: 1.5, max: 4.5, step: 0.1, uncertainty: 0.05, unit: 'm' },
+      { name: 'r', value: 1.1, min: 0.3, max: 2.2, step: 0.05, uncertainty: 0.03, unit: 'm' },
+    ],
+    notes: 'Parametric 3D torus used for tokamak plasma containment geometry and topological manifold experiments.',
+    datasetPoints: [],
+  },
+  {
+    id: 'vortex-vector',
+    title: 'Fluid Vortex Field',
+    field: 'Fluid Dynamics',
+    mode: 'vector',
+    equation: 'sin(x) * cos(y)',
+    parametricX: 'u',
+    parametricY: 'v',
+    parametricZ: '0',
+    vectorX: '-y + a * sin(z)',
+    vectorY: 'x + a * cos(z)',
+    vectorZ: '-0.35 * z',
+    xRange: [-4, 4],
+    yRange: [-4, 4],
+    uRange: [0, 6.2832],
+    vRange: [0, 6.2832],
+    resolution: 7,
+    colormap: 'ocean',
+    wireframe: false,
+    showSingularities: true,
+    parameters: [
+      { name: 'a', value: 0.8, min: 0, max: 2.5, step: 0.1, uncertainty: 0.04, unit: 'm/s' },
+    ],
+    notes: '3D rotational velocity field illustrating circulation with vertical convergence toward the z = 0 plane.',
+    datasetPoints: [],
+  },
+];
+
+export const SAMPLE_DATASET_CSV = `x,y,z
+-3.0,-2.0,0.42
+-2.5,-1.5,0.68
+-2.0,-1.0,1.12
+-1.5,-0.5,1.55
+-1.0,0.0,1.98
+-0.5,0.5,2.24
+0.0,0.0,2.45
+0.5,-0.5,2.10
+1.0,0.0,1.88
+1.5,0.5,1.42
+2.0,1.0,0.95
+2.5,1.5,0.61
+3.0,2.0,0.34
+-1.2,1.8,0.89
+1.2,-1.8,0.93
+0.2,1.4,1.62
+-0.4,-1.3,1.58
+2.2,-0.8,1.04
+-2.1,0.9,1.09`;
