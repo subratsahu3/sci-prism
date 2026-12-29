@@ -6,3 +6,8 @@ dist-ssr
 .env.*
 .DS_Store
 Thumbs.db
+
+# Security & cache hygiene
+__pycache__/
+*.py[cod]
+security-artifacts/
